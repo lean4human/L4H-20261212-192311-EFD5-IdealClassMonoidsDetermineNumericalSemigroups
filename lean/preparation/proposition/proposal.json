@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here $\\mathbb{N}=\\{0,1,2,\\ldots\\}$. A numerical semigroup is an additive submonoid of $\\mathbb{N}$ with finite complement.",
+      "id": "numerical-semigroups",
+      "lean_fragment": "∀ (S T : AddSubmonoid ℕ), ((S : Set ℕ)ᶜ).Finite → ((T : Set ℕ)ᶜ).Finite →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ideal class monoid $\\mathrm{Cl}(S)$ has the normalized ideals $I\\subseteq\\mathbb{N}$ with $0\\in I$ and $I+S\\subseteq I$ as its representatives.",
+      "id": "normalized-representatives",
+      "lean_fragment": "def CasabellaIdealClasses.NormalizedIdeal (S : AddSubmonoid ℕ) :=\n  {I : Set ℕ // 0 ∈ I ∧ I + (S : Set ℕ) = I}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its operation is Minkowski addition $I+J=\\{i+j\\mid i\\in I,\\ j\\in J\\}$ and its identity is $S$.",
+      "id": "addition-and-identity",
+      "lean_fragment": "def CasabellaIdealClasses.add {S : AddSubmonoid ℕ}\n    (I J : CasabellaIdealClasses.NormalizedIdeal S) :\n    CasabellaIdealClasses.NormalizedIdeal S :=\n  ⟨I.val + J.val, by\n    constructor\n    · simpa only [Nat.zero_add] using Set.add_mem_add I.property.1 J.property.1\n    · rw [add_assoc, J.property.2]⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_1$ and $S_2$ be numerical semigroups whose ideal class monoids $\\mathrm{Cl}(S_1)$ and $\\mathrm{Cl}(S_2)$ are isomorphic as monoids.",
+      "id": "monoid-isomorphism",
+      "lean_fragment": "(∃ f : CasabellaIdealClasses.NormalizedIdeal S ≃ CasabellaIdealClasses.NormalizedIdeal T,\n      ∀ I J, f (CasabellaIdealClasses.add I J) = CasabellaIdealClasses.add (f I) (f J)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $S_1=S_2$ as subsets of $\\mathbb{N}$?",
+      "id": "equality-of-semigroups",
+      "lean_fragment": "∀ I J, f (CasabellaIdealClasses.add I J) = CasabellaIdealClasses.add (f I) (f J)) →\n    S = T",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cefc4109af7c7c82926108a63a24af92e872855f",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the implication from an isomorphism of ideal class monoids to equality of the underlying numerical semigroups. It represents each class by its unique ideal of minimum zero.",
+      "credit": "Laura Casabella, Marco D’Anna and Pedro A. García-Sánchez posed Question 6.1 and proved preservation of genus, multiplicity and the number of one-element extensions. Pedro A. García-Sánchez gave the affirmative answer in Theorem 18 of Section 4 of arXiv version 2311.15265v2.",
+      "motivation": "The ideal class monoid recovers numerical invariants such as genus and multiplicity. The authors ask whether its addition law determines the whole numerical semigroup.",
+      "statement": "Let $S_1$ and $S_2$ be numerical semigroups whose ideal class monoids $\\mathrm{Cl}(S_1)$ and $\\mathrm{Cl}(S_2)$ are isomorphic as monoids. Must $S_1=S_2$ as subsets of $\\mathbb{N}$?",
+      "title": "Do ideal class monoids determine their numerical semigroups? (Casabella–D’Anna–García-Sánchez, Question 6.1)"
+    },
+    "zh": {
+      "contribution": "目标把第六节第一问写成由理想类幺半群同构推出原数值半群相等的命题。每个理想类用最小元为零的唯一理想表示。",
+      "credit": "Laura Casabella、Marco D’Anna 和 Pedro A. García-Sánchez 提出了问题 6.1，并证明亏格、重数和单元素扩张的个数在理想类幺半群同构下保持不变。Pedro A. García-Sánchez 在 arXiv 版本 2311.15265v2 的第 4 节定理 18 给出了肯定解答。",
+      "motivation": "从理想类幺半群可以恢复亏格和重数等数值不变量。原作者进一步询问，其中的加法能否确定整个数值半群。",
+      "statement": "设 $S_1$ 和 $S_2$ 是两个数值半群，且它们的理想类幺半群 $\\mathrm{Cl}(S_1)$ 和 $\\mathrm{Cl}(S_2)$ 同构。作为 $\\mathbb{N}$ 的子集，是否必有 $S_1=S_2$？",
+      "title": "理想类幺半群能否决定数值半群（Casabella–D’Anna–García-Sánchez 问题 6.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-192311-EFD5-IdealClassMonoidsDetermineNumericalSemigroups",
+  "review_scope": {
+    "boundary_cases": "The full natural numbers form a numerical semigroup of genus zero and have one normalized ideal. The frozen domain includes this case and every positive-genus numerical semigroup.",
+    "correspondence": {
+      "conclusion": "The target concludes equality of the two additive submonoids of the natural numbers, equivalent to equality as subsets of the natural numbers.",
+      "correspondence": "Zero membership expresses minimum zero. Stability under semigroup addition is equivalent to equality after that addition. A surjective addition-preserving map sends the identity to the identity.",
+      "definitions": "The domain consists of cofinite additive submonoids of the nonnegative integers. Section 3 identifies classes of translated ideals with unique representatives whose minimum is zero and adds them by pointwise set addition.",
+      "hypotheses": "The target universally quantifies over two additive submonoids, requires a finite complement for each, and assumes existence of a bijection preserving addition on all their normalized ideals.",
+      "reviewer": "site-review-LaiFEcni-kYYf2AU_zDFrSfjU47lT3AmHf1WxNiwd4A",
+      "scope": "The target encodes the complete implication in Question 6.1 as stated by Laura Casabella, Marco D’Anna and Pedro A. García-Sánchez. The separate order and reconstruction questions appear with Question 6.2.",
+      "source_statement": "Question 6.1 on page 19 of arXiv version 2302.09647v2 asks whether two numerical semigroups must be equal when their ideal class monoids are isomorphic."
+    },
+    "dependencies": "The target imports Mathlib for additive submonoids, finite complements, pointwise set addition and equivalences. The paper justifies using normalized representatives through the translation quotient of Section 3.",
+    "domains": "The base objects are additive submonoids of the natural numbers with finite complements. Their normalized ideal sets consist of nonnegative integers and are stable under addition by the base semigroup.",
+    "nonvacuity": "The full natural numbers and the submonoid consisting of zero and all integers at least two supply examples. Identity equivalences witness the antecedent when either is paired with itself.",
+    "preparer": "site-publication-cefc4109af7c7c82926108a63a24af92e872855f",
+    "reviewer": "site-review-LaiFEcni-kYYf2AU_zDFrSfjU47lT3AmHf1WxNiwd4A",
+    "source_sha256": "a3a684471584f348007e2cacdc9d41a8e1e802c951a74ca95bbaa58eb33a8763",
+    "target_digest": "da318d2f3f700e9bfdb1efc373127993171a29c7953a7b1a925c765f7eece73f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Laura Casabella",
+      "Marco D’Anna",
+      "Pedro A. García-Sánchez"
+    ],
+    "locator": "ArXiv version 2302.09647v2. Section 6, Question 6.1, p. 19 (printed and PDF). See Section 2, p. 2, and Section 3, p. 4, for the definitions.",
+    "path": "README.md",
+    "prior_credit": "Casabella, D’Anna, and García-Sánchez posed Question 6.1 and established that a monoid isomorphism preserves the genus, the multiplicity, and the number of unitary extensions. García-Sánchez later proved the full implication from monoid isomorphism to equality of the numerical semigroups.",
+    "revision": "cefc4109af7c7c82926108a63a24af92e872855f",
+    "sha256": "a3a684471584f348007e2cacdc9d41a8e1e802c951a74ca95bbaa58eb33a8763"
+  },
+  "source_digest": "a3a684471584f348007e2cacdc9d41a8e1e802c951a74ca95bbaa58eb33a8763",
+  "sources": {
+    "README.md": {
+      "sha256": "a3a684471584f348007e2cacdc9d41a8e1e802c951a74ca95bbaa58eb33a8763"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Pointwise\n\n/-- The normalized representatives of the ideal classes of a numerical semigroup. -/\ndef CasabellaIdealClasses.NormalizedIdeal (S : AddSubmonoid ℕ) :=\n  {I : Set ℕ // 0 ∈ I ∧ I + (S : Set ℕ) = I}\n\n/-- Addition of normalized representatives by pointwise set addition. -/\ndef CasabellaIdealClasses.add {S : AddSubmonoid ℕ}\n    (I J : CasabellaIdealClasses.NormalizedIdeal S) :\n    CasabellaIdealClasses.NormalizedIdeal S :=\n  ⟨I.val + J.val, by\n    constructor\n    · simpa only [Nat.zero_add] using Set.add_mem_add I.property.1 J.property.1\n    · rw [add_assoc, J.property.2]⟩\n\n/-- Question 6.1 of Casabella, D’Anna, and García-Sánchez. The bijection\npreserves addition, which also forces it to preserve the identity. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S T : AddSubmonoid ℕ), ((S : Set ℕ)ᶜ).Finite → ((T : Set ℕ)ᶜ).Finite →\n    (∃ f : CasabellaIdealClasses.NormalizedIdeal S ≃ CasabellaIdealClasses.NormalizedIdeal T,\n      ∀ I J, f (CasabellaIdealClasses.add I J) = CasabellaIdealClasses.add (f I) (f J)) →\n    S = T\n",
+    "state": "preparing",
+    "target_digest": "da318d2f3f700e9bfdb1efc373127993171a29c7953a7b1a925c765f7eece73f"
+  },
+  "target_id": "proposition"
+}

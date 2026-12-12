@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The full additive monoid of natural numbers is permitted, since its complement is empty. Multiplicity one is therefore included.",
+      "clause": "numerical-semigroups",
+      "conclusion": "These hypotheses specify the domain of the implication from ideal class monoid isomorphism to equality of the semigroups.",
+      "definitions": "An additive submonoid contains zero and is closed under addition. The finite complement condition is taken in the natural numbers.",
+      "dependencies": "The domain uses the Mathlib natural numbers, additive submonoids and finiteness of a set complement.",
+      "hypotheses": "Each of the two input semigroups must have finitely many missing nonnegative integers, as in Section 2.",
+      "nonvacuity": "The full monoid is cofinite, and the submonoid consisting of zero and all integers at least two is also cofinite.",
+      "quantifiers": "Both additive submonoids of the natural numbers are universally quantified and have separate cofiniteness premises.",
+      "scope_and_credit": "The domain follows the first definition of Section 2, on page 2 of the paper by Casabella, D’Anna and García-Sánchez.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is excluded by zero membership. When the semigroup is all natural numbers, stability forces the sole representative to be all natural numbers.",
+      "clause": "normalized-representatives",
+      "conclusion": "The subtype gives the normalized ideal representatives. The map sending a representative to its integral-translation class identifies them with the original ideal classes.",
+      "definitions": "Section 3 models an ideal class by its unique representative of minimum zero. A set of natural numbers has minimum zero exactly when it contains zero.",
+      "dependencies": "Cofiniteness ensures that any stable subset of the natural numbers lies inside the semigroup after adding a sufficiently large element of the semigroup.",
+      "hypotheses": "Every candidate must contain zero and be stable under addition by the semigroup. Since the semigroup contains zero, stability gives equality with its sum with the semigroup.",
+      "nonvacuity": "The semigroup itself is a normalized ideal. Closure under addition gives one inclusion and the presence of zero gives the reverse inclusion.",
+      "quantifiers": "For each input semigroup the subtype ranges over every subset of the natural numbers, subject to the two displayed membership conditions.",
+      "scope_and_credit": "The representatives and the comparison with translation classes come from Section 3, page 4, before Proposition 3.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adding the semigroup to a normalized ideal gives that ideal, including when both inputs are the identity or both belong to a singleton monoid.",
+      "clause": "addition-and-identity",
+      "conclusion": "The sum contains zero and stays stable by associativity of set addition. The defining stability equality and commutativity make the semigroup a two-sided identity.",
+      "definitions": "Pointwise set addition is the collection of all pairwise sums. The normalized class of the semigroup is the identity.",
+      "dependencies": "Mathlib pointwise set addition supplies pairwise sums and associativity. Equality in the subtype is determined by the underlying set.",
+      "hypotheses": "Both input ideals contain zero, and adding the underlying semigroup to each ideal gives that same ideal.",
+      "nonvacuity": "Every ideal class monoid contains the semigroup as an ideal, so addition has at least one ordered pair of inputs.",
+      "quantifiers": "The operation takes any ordered pair of normalized ideals associated with the same additive submonoid.",
+      "scope_and_credit": "Section 3, page 4, defines the ideal class monoid addition and identifies the semigroup as the identity of the normalized model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same characterization applies to singleton ideal class monoids and places no restriction on semigroup multiplicity.",
+      "clause": "monoid-isomorphism",
+      "conclusion": "The source identity maps to the target identity because its image acts as an identity on every target element, and the identity is unique.",
+      "definitions": "An equivalence supplies bijectivity. The displayed preservation equation gives a homomorphism of the normalized additive monoids.",
+      "dependencies": "The identification of Section 3 transports the monoid structure between normalized representatives and the quotient by translation.",
+      "hypotheses": "The preservation law covers all pairs, including those containing the source identity. Surjectivity lets this law determine the image of the source identity.",
+      "nonvacuity": "Taking the same numerical semigroup on each side yields the identity equivalence with addition preservation for all pairs of ideals.",
+      "quantifiers": "The antecedent asserts existence of one equivalence between the two ideal types and preservation of addition for every pair of source ideals.",
+      "scope_and_credit": "Question 6.1 asks for isomorphism of the monoids. Question 6.2 separately considers the divisibility and inclusion orders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion applies to the full semigroup as well as to semigroups with positive genus, under the same isomorphism hypothesis.",
+      "clause": "equality-of-semigroups",
+      "conclusion": "The registered positive proposition concludes equality of the actual subsets of the natural numbers, as the final sentence of Question 6.1 asks.",
+      "definitions": "An additive submonoid of the natural numbers is determined by its carrier. Equality of the bundled submonoids expresses equality of those carriers.",
+      "dependencies": "Extensionality of additive submonoids identifies equality of carriers with equality of the bundled Lean objects.",
+      "hypotheses": "Cofiniteness of both semigroups and the monoid-isomorphism witness are the antecedents of the equality claim.",
+      "nonvacuity": "Each numerical semigroup paired with itself satisfies the antecedent through the identity map, including examples with gaps.",
+      "quantifiers": "For every pair of cofinite additive submonoids, the existence of an addition-preserving equivalence implies equality of the two inputs.",
+      "scope_and_credit": "This is the conclusion of the original Question 6.1 by Casabella, D’Anna and García-Sánchez in their February 2023 version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c316a1a2049693708d5f79f23c350d006b473f16197e5511bc6ec3b49152814b",
+  "repository": "lean4human/L4H-20261212-192311-EFD5-IdealClassMonoidsDetermineNumericalSemigroups",
+  "reviewer_operation": "site-review-LaiFEcni-kYYf2AU_zDFrSfjU47lT3AmHf1WxNiwd4A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two sentences of Question 6.1 on page 19 supply the full implication. The opening definition of Section 2 defines both quantified domains. Section 3 on page 4 supplies the translation quotient, its normalized representatives, pointwise addition and the identity. The five anchors jointly cover the domains, representatives, operation, existence of a monoid isomorphism and equality of the original numerical semigroups. The remaining questions in Section 6 have their own scopes.",
+  "source_digest": "a3a684471584f348007e2cacdc9d41a8e1e802c951a74ca95bbaa58eb33a8763",
+  "target_id": "proposition"
+}
