@@ -24,6 +24,30 @@
           "value": "肯定答案表明，理想类的抽象加法运算能够确定整个数值半群。"
         }
       },
+      "review": {
+        "boundary_cases": "The full natural numbers form a numerical semigroup of genus zero and have one normalized ideal. The frozen domain includes this case and every positive-genus numerical semigroup.",
+        "correspondence": {
+          "conclusion": "The target concludes equality of the two additive submonoids of the natural numbers, equivalent to equality as subsets of the natural numbers.",
+          "correspondence": "Zero membership expresses minimum zero. Stability under semigroup addition is equivalent to equality after that addition. A surjective addition-preserving map sends the identity to the identity.",
+          "definitions": "The domain consists of cofinite additive submonoids of the nonnegative integers. Section 3 identifies classes of translated ideals with unique representatives whose minimum is zero and adds them by pointwise set addition.",
+          "hypotheses": "The target universally quantifies over two additive submonoids, requires a finite complement for each, and assumes existence of a bijection preserving addition on all their normalized ideals.",
+          "reviewer": "site-review-LaiFEcni-kYYf2AU_zDFrSfjU47lT3AmHf1WxNiwd4A",
+          "scope": "The target encodes the complete implication in Question 6.1 as stated by Laura Casabella, Marco D’Anna and Pedro A. García-Sánchez. The separate order and reconstruction questions appear with Question 6.2.",
+          "source_statement": "Question 6.1 on page 19 of arXiv version 2302.09647v2 asks whether two numerical semigroups must be equal when their ideal class monoids are isomorphic."
+        },
+        "dependencies": "The target imports Mathlib for additive submonoids, finite complements, pointwise set addition and equivalences. The paper justifies using normalized representatives through the translation quotient of Section 3.",
+        "domains": "The base objects are additive submonoids of the natural numbers with finite complements. Their normalized ideal sets consist of nonnegative integers and are stable under addition by the base semigroup.",
+        "evidence": {
+          "audit_sha256": "9041b1a51f6eb837842932ed7902994d4758496f578a0845b08a8ac042dc835b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c316a1a2049693708d5f79f23c350d006b473f16197e5511bc6ec3b49152814b"
+        },
+        "nonvacuity": "The full natural numbers and the submonoid consisting of zero and all integers at least two supply examples. Identity equivalences witness the antecedent when either is paired with itself.",
+        "preparer": "site-publication-cefc4109af7c7c82926108a63a24af92e872855f",
+        "reviewer": "site-review-LaiFEcni-kYYf2AU_zDFrSfjU47lT3AmHf1WxNiwd4A",
+        "source_sha256": "a3a684471584f348007e2cacdc9d41a8e1e802c951a74ca95bbaa58eb33a8763",
+        "target_digest": "da318d2f3f700e9bfdb1efc373127993171a29c7953a7b1a925c765f7eece73f"
+      },
       "source": {
         "authors": [
           "Laura Casabella",
@@ -36,7 +60,7 @@
         "revision": "cefc4109af7c7c82926108a63a24af92e872855f",
         "sha256": "a3a684471584f348007e2cacdc9d41a8e1e802c951a74ca95bbaa58eb33a8763"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "da318d2f3f700e9bfdb1efc373127993171a29c7953a7b1a925c765f7eece73f"
     }
   }
