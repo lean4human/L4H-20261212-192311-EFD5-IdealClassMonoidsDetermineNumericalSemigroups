@@ -9,5 +9,35 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-192311-EFD5-IdealClassMonoidsDetermineNumericalSemigroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S_1$ and $S_2$ be numerical semigroups whose ideal class monoids $\\mathrm{Cl}(S_1)$ and $\\mathrm{Cl}(S_2)$ are isomorphic as monoids. Must $S_1=S_2$ as subsets of $\\mathbb{N}$?",
+          "title": "Do ideal class monoids determine their numerical semigroups? (Casabella–D’Anna–García-Sánchez, Question 6.1)",
+          "value": "An affirmative answer means the abstract addition law on ideal classes determines the whole numerical semigroup."
+        },
+        "zh": {
+          "statement": "设 $S_1$ 和 $S_2$ 是两个数值半群，且它们的理想类幺半群 $\\mathrm{Cl}(S_1)$ 和 $\\mathrm{Cl}(S_2)$ 同构。作为 $\\mathbb{N}$ 的子集，是否必有 $S_1=S_2$？",
+          "title": "理想类幺半群能否决定数值半群（Casabella–D’Anna–García-Sánchez 问题 6.1）",
+          "value": "肯定答案表明，理想类的抽象加法运算能够确定整个数值半群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Laura Casabella",
+          "Marco D’Anna",
+          "Pedro A. García-Sánchez"
+        ],
+        "locator": "ArXiv version 2302.09647v2. Section 6, Question 6.1, p. 19 (printed and PDF). See Section 2, p. 2, and Section 3, p. 4, for the definitions.",
+        "path": "README.md",
+        "prior_credit": "Casabella, D’Anna, and García-Sánchez posed Question 6.1 and established that a monoid isomorphism preserves the genus, the multiplicity, and the number of unitary extensions. García-Sánchez later proved the full implication from monoid isomorphism to equality of the numerical semigroups.",
+        "revision": "cefc4109af7c7c82926108a63a24af92e872855f",
+        "sha256": "a3a684471584f348007e2cacdc9d41a8e1e802c951a74ca95bbaa58eb33a8763"
+      },
+      "state": "preparing",
+      "target_digest": "da318d2f3f700e9bfdb1efc373127993171a29c7953a7b1a925c765f7eece73f"
+    }
+  }
 }
