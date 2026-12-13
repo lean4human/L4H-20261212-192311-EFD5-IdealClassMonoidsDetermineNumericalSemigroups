@@ -6,8 +6,6 @@ open scoped Pointwise
    Covers in the idempotent order add exactly one gap. In the unique-cover
    case, the existence of a nonidentity ideal not fixed by the cover detects
    whether the largest gap has a midpoint. -/
-namespace IdealMonoidRecovery
-
 private abbrev Ideals := CasabellaIdealClasses.NormalizedIdeal
 private abbrev combine := @CasabellaIdealClasses.add
 
@@ -677,9 +675,7 @@ private theorem recover {S : AddSubmonoid ℕ} (hS : ((S : Set ℕ)ᶜ).Finite) 
       exact (intersect_steps hW hU hWU hS).symm.trans
         (intersect_steps (common W hW) (common U hU) hWU hT)
 
-end IdealMonoidRecovery
-
 theorem wishpool_solution : wishpool_target_prop := by
   intro S T hS hT hEquiv
-  exact IdealMonoidRecovery.recover hS hT hEquiv
+  exact recover hS hT hEquiv
 
